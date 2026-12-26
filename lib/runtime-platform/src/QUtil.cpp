@@ -182,7 +182,7 @@ std::string str(const QDevInfo &info) {
   ss << fmt::format("\n\tDram Free:{} MB",
                     (uint32_t)info.devData.resourceInfo.dramFree);
   ss << fmt::format("\n\tDram Fragmentation:{:03.2f}%",
-                    (float)(info.devData.fragmentationStatus / UINT32_MAX));
+                    (float)info.devData.fragmentationStatus);
   ss << fmt::format("\n\tVc Total:{}",
                     (uint32_t)info.devData.resourceInfo.vcTotal);
   ss << fmt::format("\n\tVc Free:{}",

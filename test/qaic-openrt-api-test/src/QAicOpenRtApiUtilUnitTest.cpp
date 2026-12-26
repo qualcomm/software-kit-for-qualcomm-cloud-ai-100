@@ -94,4 +94,18 @@ TEST_F(QAicOpenRtApiUtilsUnitTest, CheckSkuTypeToStringConversion) {
     ASSERT_STREQ("Invalid", qaic::qutil::getSkuTypeStr(std::numeric_limits<std::uint8_t>::max()).c_str());
 }
 
+TEST_F(QAicOpenRtApiUtilsUnitTest, CheckDramFragmentationIsPrintedInPercent) {
+  QDevInfo info{};
+  info.devStatus = QDevStatus::QDS_READY;
+  for (const auto &[status, expected] :
+       std::vector<std::pair<uint32_t, std::string>>{
+           {0, "0.00%"}, {37, "37.00%"}, {100, "100.00%"}}) {
+    info.devData.fragmentationStatus = status;
+    const std::string text = qaic::qutil::str(info);
+    EXPECT_NE(text.find("\n\tDram Fragmentation:" + expected + "\n"),
+              std::string::npos)
+        << text;
+  }
+}
+
 } // namespace QAicOpenRtContextUnitTest

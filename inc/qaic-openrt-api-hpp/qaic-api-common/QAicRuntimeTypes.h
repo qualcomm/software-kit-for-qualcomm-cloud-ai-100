@@ -336,7 +336,9 @@ struct QHostApiInfoDevData {
   /// Reserved
   uint32_t reserved;
 
-  /// Fragmentation status. Interpretation of the value TBD.
+  /// DRAM fragmentation in percent,
+  /// 100 * (1 - largest free block / free bytes).
+  /// 0 is no fragmentation, 100 is high fragmentation.
   uint32_t fragmentationStatus;
 
   /// \brief Metadata is an internal format generated at network compilation
