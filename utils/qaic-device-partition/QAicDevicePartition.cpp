@@ -253,8 +253,14 @@ QStatus QAicDevicePartition::createReservationsFromConfig() {
 
 QStatus QAicDevicePartition::createResourceReservedDevices() {
   QStatus status = QS_SUCCESS;
+  // Keep a failure of any card, a later success must not hide it
   for (auto resId : resIdList_) {
-    status = rt_->createResourceReservedDevice(resId.first, resId.second);
+    QStatus devStatus =
+        rt_->createResourceReservedDevice(resId.first, resId.second);
+    if (devStatus != QS_SUCCESS) {
+      LogErrorG("Failed to create reserved device on device {}", resId.first);
+      status = devStatus;
+    }
   }
   return status;
 }
