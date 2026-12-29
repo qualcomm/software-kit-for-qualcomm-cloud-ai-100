@@ -346,8 +346,8 @@ int main(int argc, char **argv) {
   int32_t deviceId = -1;
   struct option long_options[] = {
       {"partition-config", required_argument, 0, 'p'},
-      {"aic-device-id", optional_argument, 0, 'd'},
-      {"program-qpc", optional_argument, 0, 'q'},
+      {"aic-device-id", required_argument, 0, 'd'},
+      {"program-qpc", required_argument, 0, 'q'},
       {0, 0, 0, 0}};
 
   int option_index = 0;
