@@ -67,7 +67,7 @@ Arch: x86 Ubuntu:  Centos:
 
 ```
      aic-runtime/build$ ./utils/qaic-util/qaic-util -q
-     aic-runtime/build$ ./utils/qaic-util/qaic-runner -d 0 -t <path_to_executable>
+     aic-runtime/build$ ./utils/qaic-runner/qaic-runner -d 0 -t <path_to_executable>
 ```
 
 ## Repo Structure
