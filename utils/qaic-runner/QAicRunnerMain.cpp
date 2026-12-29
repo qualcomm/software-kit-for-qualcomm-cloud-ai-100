@@ -54,6 +54,7 @@ int main(int argc, char **argv) {
       {"write-output-start-iter", required_argument, 0, 1},
       {"write-output-num-samples", required_argument, 0, 2},
       {"write-output-dir", required_argument, 0, 3},
+      {"help", no_argument, 0, 'h'},
       {0, 0, 0, 0}};
 
   int option_index = 0;
@@ -112,7 +113,6 @@ int main(int argc, char **argv) {
       verbose++;
       break;
     case 'h':
-    case '?':
       usage();
       exit(0);
     default:
