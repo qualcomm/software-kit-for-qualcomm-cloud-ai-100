@@ -9,9 +9,8 @@ fi
 
 
 pushd build
-cmakerc=`cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ..`
-if [ $cmakerc -ne 0 ] 2>/dev/null; then
+if ! cmake -DCMAKE_POLICY_VERSION_MINIMUM=3.5 ..; then
 	echo "Cmake failed, exiting"
-	exit $cmakerc
+	exit 1
 fi
 popd
