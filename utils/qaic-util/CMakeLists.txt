@@ -10,6 +10,10 @@ FetchContent_GetProperties(ftxui)
 if(NOT ftxui_POPULATED)
   FetchContent_Populate(ftxui)
   add_subdirectory(${ftxui_SOURCE_DIR} ${ftxui_BINARY_DIR} EXCLUDE_FROM_ALL)
+  # ftxui builds itself with -Werror and gcc 13 warns in it
+  foreach(lib screen dom component)
+    target_compile_options(${lib} PRIVATE -Wno-error)
+  endforeach()
 endif()
 
 

@@ -8,7 +8,7 @@ FetchContent_MakeAvailable(spdlog)
 
 #Expose interface library for SPDLOG Module
 add_library(module-spdlog INTERFACE)
-target_include_directories(module-spdlog INTERFACE
+target_include_directories(module-spdlog SYSTEM INTERFACE
 	${spdlog_SOURCE_DIR}/include)
 
 #--------------------------------------------
@@ -21,7 +21,7 @@ FetchContent_MakeAvailable(json)
 
 #Expose interface library for JSON Module
 add_library(module-json INTERFACE)
-target_include_directories(module-json INTERFACE
+target_include_directories(module-json SYSTEM INTERFACE
 ${json_SOURCE_DIR}/include/)
 
 #--------------------------------------------
@@ -34,7 +34,7 @@ FetchContent_MakeAvailable(elfio)
 
 #Expose interface library for Elfio Module
 add_library(module-elfio INTERFACE)
-target_include_directories(module-elfio INTERFACE
+target_include_directories(module-elfio SYSTEM INTERFACE
 ${elfio_SOURCE_DIR})
 
 #--------------------------------------------
@@ -50,7 +50,7 @@ FetchContent_MakeAvailable(protobuf)
 
 #Expose interface library for Protobuf Module
 add_library(module-protobuf INTERFACE)
-target_include_directories(module-protobuf INTERFACE
+target_include_directories(module-protobuf SYSTEM INTERFACE
 ${protobuf_SOURCE_DIR}/src)
 
 #--------------------------------------------
@@ -63,11 +63,12 @@ FetchContent_MakeAvailable(flatcc)
 
 #Expose interface library for FLATCC Module
 add_library(module-flatcc INTERFACE)
-target_include_directories(module-flatcc INTERFACE
+target_include_directories(module-flatcc SYSTEM INTERFACE
         ${flatcc_SOURCE_DIR}/include)
 
 #--------------------------------------------
 #Get flatbuffers Module
+set(FLATBUFFERS_BUILD_TESTS OFF CACHE INTERNAL "Turn off tests")
 FetchContent_Declare(flatbuffers
   GIT_REPOSITORY https://github.com/google/flatbuffers
   GIT_TAG        v2.0.8
@@ -81,7 +82,7 @@ add_library(module-flatbuffers STATIC
   ${flatbuffers_SOURCE_DIR}/src/util.cpp
 )
 
-target_include_directories(module-flatbuffers PUBLIC
+target_include_directories(module-flatbuffers SYSTEM PUBLIC
         ${flatbuffers_SOURCE_DIR}/include)
 
 #--------------------------------------------
@@ -111,7 +112,7 @@ add_library(module-qpcpp STATIC
 #Disable asserts in qpcpp code
 target_compile_definitions(module-qpcpp PRIVATE Q_NASSERT)
 
-target_include_directories(module-qpcpp PUBLIC
+target_include_directories(module-qpcpp SYSTEM PUBLIC
         ${qpcpp_SOURCE_DIR}/include
         ${qpcpp_SOURCE_DIR}/ports/posix
         ${qpcpp_SOURCE_DIR}/src
