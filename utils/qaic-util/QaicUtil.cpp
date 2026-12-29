@@ -41,6 +41,7 @@ static int queryDevice(shQRuntimePlatformInterface rt, QID qid) {
   }
 
   decodeQDevInfo(&devInfo);
+  const int result = (status == QS_SUCCESS) ? 0 : 1;
 
   // Get the board serial. We will remove this code on the next aic api major
   // rev
@@ -65,7 +66,7 @@ static int queryDevice(shQRuntimePlatformInterface rt, QID qid) {
                              ((float)telemetryInfo.tdpCap / 1000000))
               << std::endl;
   }
-  return 0;
+  return result;
 }
 
 // clang-format off
@@ -143,7 +144,10 @@ int main(int argc, char **argv) {
 
   if (isQuery) {
     for (const auto &id : devList) {
-      queryDevice(rt, id);
+      // Query every card, and fail if any one of them failed
+      if (queryDevice(rt, id) != 0) {
+        rc = 1;
+      }
     }
   }
   return rc;
