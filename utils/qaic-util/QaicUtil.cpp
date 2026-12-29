@@ -110,6 +110,8 @@ int main(int argc, char **argv) {
       tableRefreshRate = atoi(optarg);
       break;
     case 'h':
+      usage();
+      return 0;
     default: /* '?' */
       usage();
       return -1;

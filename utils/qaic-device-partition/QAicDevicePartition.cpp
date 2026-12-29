@@ -345,6 +345,7 @@ int main(int argc, char **argv) {
 
   int32_t deviceId = -1;
   struct option long_options[] = {
+      {"help", no_argument, 0, 'h'},
       {"partition-config", required_argument, 0, 'p'},
       {"aic-device-id", optional_argument, 0, 'd'},
       {"program-qpc", optional_argument, 0, 'q'},
@@ -366,9 +367,11 @@ int main(int argc, char **argv) {
       programQpcList.push_back(std::string(optarg));
       break;
     case 'h':
-    default:
       usage();
       return 0;
+    default:
+      usage();
+      return 1;
     }
   }
 
@@ -376,7 +379,7 @@ int main(int argc, char **argv) {
     if (programQpcList.empty()) {
       std::cout << "Invalid config" << std::endl;
       usage();
-      return 0;
+      return 1;
     }
     qAicDevicePart = std::make_shared<QAicDevicePartition>(programQpcList);
   } else {
